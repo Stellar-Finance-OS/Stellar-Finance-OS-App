@@ -42,3 +42,20 @@ computes levels and badges; the app only displays them. These have no GitHub iss
 | 18   | Pay app: badge strip on `/i/:token` and public profile at `/t/:slug`                                                                                                                                                                    | Private profile shows "not found"; E2E covers it | 15, 17     |
 
 Rules: never offer a "claim" button; describe each badge in one plain sentence; never show raw amounts or counterparties.
+
+## Real backend and testnet (build order 14)
+
+| Item                                                                                       | Blocked on                                       |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Point both apps at the real backend (`VITE_ENABLE_MOCKS=false`) and fix any contract drift | Backend routes in finance-os-api                 |
+| Invoice flips to **Paid** after a _real_ testnet payment                                   | Backend indexer                                  |
+| Verify **Sign & send** with a real Freighter wallet on testnet (task 4)                    | Nothing — needs someone with Freighter to try it |
+| Test the SEP-7 QR flow with the wallets pilot clients actually use                         | List of pilot wallets                            |
+
+## Repository chores
+
+| Item                                                                         | Notes                                        |
+| ---------------------------------------------------------------------------- | -------------------------------------------- |
+| Add the Figma / design link to the README                                    | Needs the link from the design owner         |
+| Fix turbo warning "no output files found" for `test` tasks                   | Set `outputs: []` for `test` in `turbo.json` |
+| Silence the Vitest isolate hint or set `isolate: false` where tests allow it | Dashboard tests would run ~20 s faster       |
