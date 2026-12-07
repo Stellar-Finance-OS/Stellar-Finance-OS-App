@@ -27,8 +27,9 @@ treasury and invoicing platform for businesses that get paid in stablecoins on S
 Two apps share four packages:
 
 - **Dashboard** (`apps/dashboard`) — where a business's team manages invoices, clients, vendors, approvals, treasury,
-  reconciliation and settings.
-- **Pay** (`apps/pay`) — a small public page a business's client opens to pay an invoice in USDC on Stellar.
+  reconciliation, settings and its **Trust Ladder** progress.
+- **Pay** (`apps/pay`) — a small public page a business's client opens to pay an invoice in USDC on Stellar. It also
+  hosts opt-in **public trust profiles** (`/t/:slug`).
 
 The web app holds **no business logic** beyond display and form validation. All data comes from the backend API. The only
 Stellar action that happens here is **signing**: the user's wallet signs transactions — built by the backend for outgoing
