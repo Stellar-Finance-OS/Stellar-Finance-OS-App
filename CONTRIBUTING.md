@@ -109,7 +109,8 @@ pnpm lint && pnpm typecheck && pnpm test
 ```
 
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
-- Scopes: `dashboard`, `pay`, `api-client`, `ui`, `wallet`, `utils`, `e2e`, `ci`, `deps`, `readme` — or leave it out.
+- Scopes: `dashboard`, `pay`, `api-client`, `ui`, `wallet`, `utils`, `e2e`, `ci`, `deps`, `eslint`, `github`, `readme`, `contributing`, `backlog`, `issues` — or
+  leave it out.
 - Examples: `feat(pay): add trust badge strip`, `fix(wallet): block signing on network mismatch`.
 - Each commit should be one meaningful, self-contained step that still builds.
 - `pnpm install` sets up Husky git hooks: `commit-msg` checks the message with commitlint and `pre-commit` rejects
