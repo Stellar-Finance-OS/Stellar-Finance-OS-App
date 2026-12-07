@@ -1,9 +1,17 @@
-# Stellar Finance OS — Web
+# Stellar Finance OS — App (`finance-os-app`)
+
+[![CI](https://github.com/Stellar-Finance-OS/finance-os-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Stellar-Finance-OS/finance-os-app/actions/workflows/ci.yml)
+![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
+![network: testnet only](https://img.shields.io/badge/network-testnet%20only-orange)
+![runs on mock API](https://img.shields.io/badge/dev-mock%20API%20(MSW)-8A2BE2)
+
+**Dashboard, public pay page and public trust profiles for Stellar Finance OS** — the frontend for a
+treasury and invoicing platform for businesses that get paid in stablecoins on Stellar.
 
 > Repo 3 of 3 · `finance-os-web` · React + Tailwind monorepo
 > Sibling repos: [`finance-os-backend`](../finance-os-backend) (API, indexer) · [`finance-os-contracts`](../finance-os-contracts) (Soroban)
 
-The frontend for Stellar Business Treasury & Finance OS. Two apps share four packages:
+Two apps share four packages:
 
 - **Dashboard** (`apps/dashboard`) — where a business's team manages invoices, clients, vendors, approvals, treasury,
   reconciliation and settings.
