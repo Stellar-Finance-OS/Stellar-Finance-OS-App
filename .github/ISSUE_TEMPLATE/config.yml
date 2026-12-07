@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/security/advisories/new
+    about: Please report security problems privately, never in a public issue.
+  - name: Backend (API, indexer, badge engine) issue
+    url: https://github.com/Stellar-Finance-OS/finance-os-api/issues
+    about: Problems with data, matching, approvals or badges computed by the server.
+  - name: Soroban contracts issue
+    url: https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-Contracts/issues
+    about: approval-vault, invoice-registry and reputation-registry contracts.
