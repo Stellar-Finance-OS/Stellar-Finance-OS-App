@@ -423,7 +423,7 @@ The full rules for contributors and AI assistants are in [`AGENTS.md`](AGENTS.md
 ### Prompt template
 
 ```
-You are working in finance-os-web. Read README.md and AGENTS.md first.
+You are working in finance-os-app. Read README.md and AGENTS.md first.
 Task: <task # and name>. Use components from packages/ui and hooks from packages/api-client.
 Deliver: code + tests, all four UI states (loading/empty/error/denied). List assumptions at the end.
 ```
