@@ -50,6 +50,10 @@ payments, or built in the browser when a client pays an invoice.
 11. [Conventions](#conventions)
 12. [Build order](#build-order)
 13. [Tech stack](#tech-stack)
+14. [Trust Ladder screens](#trust-ladder-screens)
+15. [Contributing](#contributing)
+16. [Repository standards](#repository-standards)
+17. [License](#license)
 
 ## Status
 
