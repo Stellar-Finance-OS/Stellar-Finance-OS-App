@@ -48,6 +48,7 @@ export default tseslint.config(
     files: ['**/*.{ts,tsx,js,mjs}'],
     rules: {
       'no-dupe-keys': 'error',
+      '@typescript-eslint/no-dupe-class-members': 'error',
     },
   },
   {
