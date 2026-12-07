@@ -478,3 +478,11 @@ badge means in one plain sentence ("Paid 15 invoices from other businesses on ti
 This repo takes part in the **Stellar Wave** program on Drips: issues labelled `Stellar Wave` are open for contributors
 during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
+### First 30 minutes
+
+1. Read this README and [`AGENTS.md`](./AGENTS.md).
+2. `pnpm install && pnpm dev` — everything runs on the mock API, so no backend or wallet is needed. Log in as
+   `ada@acme.test` / `password`.
+3. Run `pnpm lint && pnpm typecheck && pnpm test` and make sure they pass before changing anything.
+4. Pick **one** issue from [`BACKLOG.md`](./BACKLOG.md) (or a `good first issue` on GitHub) and comment on it before starting.
+
