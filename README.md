@@ -121,12 +121,12 @@ Both apps read one `.env` at the **repo root** (`envDir: '../..'` in each `vite.
 ## Repository layout
 
 ```
-finance-os-web/
+finance-os-app/
 ├── apps/
 │   ├── dashboard/src/
 │   │   ├── auth/          # session store, AuthProvider, route guards, role → permission matrix
 │   │   ├── components/    # app-level pieces: QueryView, Can, OrgSwitcher, UserMenu, NetworkBadge
-│   │   ├── features/      # per-domain building blocks (invoices, payments, approvals, transactions, …)
+│   │   ├── features/      # per-domain building blocks (invoices, payments, approvals, transactions, …; planned: onboarding/, trust/)
 │   │   ├── layouts/       # sidebar app shell, auth layout, nav items
 │   │   ├── routes/        # one file per screen (+ settings/ sub-pages), each with a *.test.tsx
 │   │   ├── test/          # renderApp() + MSW node server for tests
@@ -136,7 +136,7 @@ finance-os-web/
 │   └── pay/src/
 │       ├── components/    # invoice summary, connect-wallet pay, pay-from-any-wallet (QR), paid banner
 │       ├── lib/           # SEP-7 URI builder, lazy Horizon client
-│       ├── routes/        # /i/:publicToken and the missing-link fallback
+│       ├── routes/        # /i/:publicToken, the missing-link fallback; planned: /t/:slug trust profile
 │       └── test/          # renderPay() + MSW node server
 ├── packages/
 │   ├── api-client/        # generated schema, typed client, TanStack Query hooks, MSW mocks
