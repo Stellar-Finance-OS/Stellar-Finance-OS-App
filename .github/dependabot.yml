@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # pnpm workspace (Dependabot uses the "npm" ecosystem and updates pnpm-lock.yaml)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
+    labels: [dependencies]
+    groups:
+      # Batch routine minor/patch bumps into one PR; majors still get their own.
+      minor-and-patch:
+        update-types: [minor, patch]
