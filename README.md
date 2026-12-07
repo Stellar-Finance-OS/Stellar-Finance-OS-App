@@ -93,17 +93,18 @@ Public pay pages: `http://localhost:5174/i/pub_1001` (unpaid), `/i/pub_1006` (pa
 
 ### Scripts
 
-| Command             | What it does                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------ |
-| `pnpm dev`          | Run both apps (Turborepo)                                                                        |
-| `pnpm build`        | Typecheck and build both apps to `apps/*/dist`                                                   |
-| `pnpm lint`         | ESLint across the workspace                                                                      |
-| `pnpm typecheck`    | `tsc --noEmit` in every package                                                                  |
-| `pnpm test`         | Vitest in every package                                                                          |
-| `pnpm e2e`          | Playwright end-to-end specs (Chromium + mobile WebKit); needs no backend                         |
-| `pnpm e2e:ui`       | Same specs in Playwright's interactive UI mode                                                   |
-| `pnpm format`       | Prettier                                                                                         |
-| `pnpm api:generate` | Regenerate `packages/api-client/src/schema.ts` from the backend (`--seed` to use the local spec) |
+| Command                | What it does                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm dev`             | Run both apps (Turborepo)                                                                        |
+| `pnpm build`           | Typecheck and build both apps to `apps/*/dist`                                                   |
+| `pnpm lint`            | ESLint across the workspace                                                                      |
+| `pnpm typecheck`       | `tsc --noEmit` in every package                                                                  |
+| `pnpm test`            | Vitest in every package                                                                          |
+| `pnpm e2e`             | Playwright end-to-end specs (Chromium + mobile WebKit); needs no backend                         |
+| `pnpm e2e:ui`          | Same specs in Playwright's interactive UI mode                                                   |
+| `pnpm format`          | Prettier                                                                                         |
+| `pnpm api:generate`    | Regenerate `packages/api-client/src/schema.ts` from the backend (`--seed` to use the local spec) |
+| `pnpm check:conflicts` | Fail if any tracked file still has git conflict markers (also runs in CI and before each commit) |
 
 ## Configuration
 
