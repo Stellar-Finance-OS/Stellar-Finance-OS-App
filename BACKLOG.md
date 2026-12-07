@@ -1,0 +1,30 @@
+# Backlog
+
+Open work for finance-os-app. Done work moves to [`ISSUES.md`](./ISSUES.md).
+
+Want to pick something up? Read [`CONTRIBUTING.md`](./CONTRIBUTING.md), then comment on the GitHub issue (or open one
+for items that don't have an issue yet) and wait to be assigned. Priorities: **P0** blocks a pilot · **P1** needed
+before pilot · **P2** important, not blocking.
+
+## Open GitHub issues
+
+| #                                                                             | Priority | Area               | Title                                                                |
+| ----------------------------------------------------------------------------- | -------- | ------------------ | -------------------------------------------------------------------- |
+| [#6](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/issues/6)   | P1       | wallet, ux         | Restore wallet connection on reload and react to wallet changes      |
+| [#7](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/issues/7)   | P1       | auth, security, ux | Harden the session lifecycle: expiry notice and cross-tab sync       |
+| [#8](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/issues/8)   | P2       | performance, ci    | Route-level code splitting and bundle-size budgets                   |
+| [#9](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/issues/9)   | P2       | accessibility, ui  | Automated accessibility checks and WCAG 2.2 AA fixes                 |
+| [#10](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/issues/10) | P2       | config, ci, api    | Validate configuration at startup and catch API contract drift in CI |
+
+In short:
+
+- **#6** — `WalletProvider` forgets the wallet on reload and doesn't notice account or network switches. Persist the
+  wallet ID (never a key), reconnect silently, expose `networkStatus`, and warn before the user reviews a payment.
+- **#7** — a `401` drops the user on `/login` with no explanation and loses unsaved forms; sign-out and org switches
+  don't sync across tabs; no idle timeout.
+- **#8** — every dashboard screen is imported eagerly. Lazy routes, prefetch on hover, and size budgets in CI (pay entry
+  must not include stellar-sdk).
+- **#9** — add `eslint-plugin-jsx-a11y`, `vitest-axe` in route tests and axe in Playwright; live regions on the pay page;
+  focus management in Sign & send.
+- **#10** — Zod-validated env with cross-field network checks that fail the production build; CI check that `schema.ts`
+  matches `openapi.seed.json`.
