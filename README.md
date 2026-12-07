@@ -447,3 +447,29 @@ Deliver: code + tests, all four UI states (loading/empty/error/denied). List ass
 | QR codes     | `qrcode.react` (SEP-7 payment URIs)                                                       |
 | Money        | `big.js`                                                                                  |
 | Tests        | Vitest + React Testing Library; Playwright for E2E                                        |
+
+## Trust Ladder screens
+
+> **Status: planned.** The backend computes everything; the web app only displays it (Conventions rule 3). The badge
+> rules and thresholds are defined in the
+> [backend README §17](https://github.com/Stellar-Finance-OS/finance-os-api#17-trust-ladder--onboarding--payment-reputation).
+
+The Trust Ladder turns setup and real payment history into a visible progression:
+**Level 1 Set up → Level 2 Active → Level 3 Trusted.**
+
+| Where | Component (planned) | Shows |
+| ----- | ------------------- | ----- |
+| Dashboard `/` | `features/onboarding/onboarding-checklist.tsx` | "3 of 6 done" progress bar with the next step as a link (connect treasury, invite team, approval policy, first invoice, first payment, first month closed). Hidden once complete or dismissed. |
+| Dashboard `/trust` | `features/trust/trust-level.tsx`, `badge-card.tsx` | Current level, earned badges (level, earned date, expiry), progress to the next level in plain language ("2 more on-time invoices from other businesses") |
+| `/settings/trust-profile` | `routes/settings/trust-profile.tsx` | Public profile toggle (off by default), slug, preview. Owners and admins only. |
+| Pay `/i/:token` | `apps/pay/src/components/trust-badges.tsx` | A small strip of the business's public badges, so the client sees who they're paying |
+| Pay `/t/:slug` | `apps/pay/src/routes/trust-profile.tsx` | Public profile; each badge links to its on-chain attestation on the explorer |
+
+**Data:** new hooks in `packages/api-client/src/hooks/trust.ts` — `useOnboarding`, `useBadges`, `useTrustProfile`,
+`useUpdateTrustProfile`, `usePublicTrustProfile` — against the endpoints
+`GET /onboarding`, `GET /badges`, `GET PATCH /trust-profile` and `GET /public/trust/{slug}`. Add them to
+`openapi.seed.json` first, run `pnpm api:generate --seed`, then add MSW handlers with fixtures for an org at each level.
+
+**Display rules:** badges are earned, never bought or self-claimed, so the UI never offers a "claim" button. Show what a
+badge means in one plain sentence ("Paid 15 invoices from other businesses on time"), never raw amounts or counterparties.
+
