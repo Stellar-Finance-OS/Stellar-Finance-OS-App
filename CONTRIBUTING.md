@@ -112,6 +112,9 @@ pnpm lint && pnpm typecheck && pnpm test
 - Scopes: `dashboard`, `pay`, `api-client`, `ui`, `wallet`, `utils`, `e2e`, `ci`, `deps`, `readme` — or leave it out.
 - Examples: `feat(pay): add trust badge strip`, `fix(wallet): block signing on network mismatch`.
 - Each commit should be one meaningful, self-contained step that still builds.
+- `pnpm install` sets up Husky git hooks: `commit-msg` checks the message with commitlint and `pre-commit` rejects
+  leftover conflict markers (`pnpm check:conflicts`). CI runs the same checks, so please don't skip them with
+  `--no-verify`.
 
 **Pull requests:**
 
