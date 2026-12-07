@@ -49,6 +49,7 @@ export default tseslint.config(
     rules: {
       'no-dupe-keys': 'error',
       '@typescript-eslint/no-dupe-class-members': 'error',
+      '@typescript-eslint/no-redeclare': 'error',
     },
   },
   {
