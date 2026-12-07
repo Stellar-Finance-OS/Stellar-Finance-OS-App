@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a new screen, behaviour or improvement.
+title: 'feat: '
+labels: [enhancement, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [BACKLOG.md](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/blob/main/BACKLOG.md) first —
+        it may already be planned. Business rules (matching, approval thresholds, badges) live in the backend, so
+        requests that need new data may also need an issue on
+        [finance-os-api](https://github.com/Stellar-Finance-OS/finance-os-api).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is this for (owner, approver, accountant, viewer, a client paying an invoice) and what can't they do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the UI do? Sketches or screenshots welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: Loading, empty, error and denied states
+      description: What should each of the four states show? Which roles may see or use it?
+  - type: textarea
+    id: api
+    attributes:
+      label: API changes
+      description: New endpoints or fields the backend (or `openapi.seed.json`) would need. Leave blank if none.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to work on this myself.
