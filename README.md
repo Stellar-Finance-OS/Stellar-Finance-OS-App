@@ -3,7 +3,7 @@
 [![CI](https://github.com/Stellar-Finance-OS/finance-os-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Stellar-Finance-OS/finance-os-app/actions/workflows/ci.yml)
 ![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![network: testnet only](https://img.shields.io/badge/network-testnet%20only-orange)
-![runs on mock API](https://img.shields.io/badge/dev-mock%20API%20(MSW)-8A2BE2)
+![runs on mock API](<https://img.shields.io/badge/dev-mock%20API%20(MSW)-8A2BE2>)
 
 **Dashboard, public pay page and public trust profiles for Stellar Finance OS** — the frontend for a
 treasury and invoicing platform for businesses that get paid in stablecoins on Stellar.
@@ -18,10 +18,10 @@ treasury and invoicing platform for businesses that get paid in stablecoins on S
 
 **Part of a three-repo system:**
 
-| Repo | Role |
-|---|---|
-| **finance-os-app** (this repo) | Dashboard, public pay page, public trust profiles |
-| [finance-os-api](https://github.com/Stellar-Finance-OS/finance-os-api) | API, indexer, worker, badge engine |
+| Repo                                                                                               | Role                                                                           |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **finance-os-app** (this repo)                                                                     | Dashboard, public pay page, public trust profiles                              |
+| [finance-os-api](https://github.com/Stellar-Finance-OS/finance-os-api)                             | API, indexer, worker, badge engine                                             |
 | [Stellar-Finance-OS-Contracts](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-Contracts) | Soroban contracts: `approval-vault`, `invoice-registry`, `reputation-registry` |
 
 Two apps share four packages:
@@ -60,13 +60,13 @@ payments, or built in the browser when a client pays an invoice.
 Build-order tasks 1–12 are implemented and run end to end against an **in-memory mock API** (MSW). The real backend is not
 wired up yet — `packages/api-client/openapi.seed.json` is the API contract the frontend expects the backend to serve.
 
-| Works today (against the mock API)                                    | Still to do                                             |
-| --------------------------------------------------------------------- | ------------------------------------------------------- |
-| Login / register, org switcher, role-based UI                         | Point at the real backend                  |
-| Clients and invoices: create, send, void, pay link                    | Verify real Freighter signing on testnet                |
-| Pay page: wallet pay, SEP-7 QR, live "Paid ✓" status                  | "Paid" after a _real_ payment needs the backend indexer |
-| Vendors, payment requests, multi-approver approvals                   | —                                                       |
-| Sign & send outgoing payments                                         | Route-level code splitting for the dashboard bundle     |
+| Works today (against the mock API)                                    | Still to do                                               |
+| --------------------------------------------------------------------- | --------------------------------------------------------- |
+| Login / register, org switcher, role-based UI                         | Point at the real backend                                 |
+| Clients and invoices: create, send, void, pay link                    | Verify real Freighter signing on testnet                  |
+| Pay page: wallet pay, SEP-7 QR, live "Paid ✓" status                  | "Paid" after a _real_ payment needs the backend indexer   |
+| Vendors, payment requests, multi-approver approvals                   | —                                                         |
+| Sign & send outgoing payments                                         | Route-level code splitting for the dashboard bundle       |
 | Transactions + manual match, dashboard, reports, CSV export, settings | Trust Ladder: checklist, badges, public profile (planned) |
 
 ## Quick start
@@ -219,33 +219,33 @@ stellar-sdk is loaded lazily (`lib/horizon.ts`) so the page stays light for firs
 
 `apps/dashboard` · Vite + React · port 5173 · works down to tablet width (navigation moves into a drawer below `lg`).
 
-| Route                                                           | Screen (`src/routes/…`)     | What it does                                                                                              |
-| --------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `/login`, `/register`                                           | `login.tsx`, `register.tsx` | Email/password; sign-up creates the organization                                                          |
-| `/`                                                             | `home.tsx`                  | Open & overdue invoices, pending approvals, unmatched payments, 30-day cash-flow chart, treasury balances |
-| `/invoices`                                                     | `invoices.tsx`              | Status filter (`?status=`), sortable table, quick actions: send, void, copy pay link                      |
-| `/invoices/new`, `/invoices/:id/edit`                           | `invoice-editor.tsx`        | Client, currency, due date, line items with live estimated total; drafts only for edit                    |
-| `/invoices/:id`                                                 | `invoice-detail.tsx`        | Summary, line items, pay link, payment reference (muxed address + memo), payments received                |
-| `/clients`                                                      | `clients.tsx`               | Client records and linked sender addresses                                                                |
-| `/vendors`                                                      | `vendors.tsx`               | Payout address and required memo (validated per memo type)                                                |
-| `/payments/outgoing`                                            | `payments-outgoing.tsx`     | Payment requests; `?request=<id>` opens the drawer with approvals and **Sign & send**                     |
-| `/approvals`                                                    | `approvals.tsx`             | Requests awaiting _your_ approval; approve or reject (reason required)                                    |
-| `/transactions`                                                 | `transactions.tsx`          | All payments in and out; `?filter=unmatched`; **Match** drawer links a payment to an invoice              |
-| `/reports`                                                      | `reports.tsx`               | Date range (`?from=&to=`), totals, money in/out and balance charts                                        |
-| `/exports`                                                      | `exports.tsx`               | Reconciliation CSV download for a date range                                                              |
-| `/settings` (+ `/members`, `/treasury`, `/policies`, `/wallet`) | `settings/*.tsx`            | Org profile, members & roles, treasury accounts, approval policies, linked wallet                         |
-| `/trust` _(planned)_                                            | `trust.tsx`                 | Trust Ladder level, earned badges, progress to the next level — see [Trust Ladder screens](#trust-ladder-screens) |
-| `/settings/trust-profile` _(planned)_                           | `settings/trust-profile.tsx`| Public profile on/off, slug, preview                                                                      |
+| Route                                                           | Screen (`src/routes/…`)      | What it does                                                                                                      |
+| --------------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `/login`, `/register`                                           | `login.tsx`, `register.tsx`  | Email/password; sign-up creates the organization                                                                  |
+| `/`                                                             | `home.tsx`                   | Open & overdue invoices, pending approvals, unmatched payments, 30-day cash-flow chart, treasury balances         |
+| `/invoices`                                                     | `invoices.tsx`               | Status filter (`?status=`), sortable table, quick actions: send, void, copy pay link                              |
+| `/invoices/new`, `/invoices/:id/edit`                           | `invoice-editor.tsx`         | Client, currency, due date, line items with live estimated total; drafts only for edit                            |
+| `/invoices/:id`                                                 | `invoice-detail.tsx`         | Summary, line items, pay link, payment reference (muxed address + memo), payments received                        |
+| `/clients`                                                      | `clients.tsx`                | Client records and linked sender addresses                                                                        |
+| `/vendors`                                                      | `vendors.tsx`                | Payout address and required memo (validated per memo type)                                                        |
+| `/payments/outgoing`                                            | `payments-outgoing.tsx`      | Payment requests; `?request=<id>` opens the drawer with approvals and **Sign & send**                             |
+| `/approvals`                                                    | `approvals.tsx`              | Requests awaiting _your_ approval; approve or reject (reason required)                                            |
+| `/transactions`                                                 | `transactions.tsx`           | All payments in and out; `?filter=unmatched`; **Match** drawer links a payment to an invoice                      |
+| `/reports`                                                      | `reports.tsx`                | Date range (`?from=&to=`), totals, money in/out and balance charts                                                |
+| `/exports`                                                      | `exports.tsx`                | Reconciliation CSV download for a date range                                                                      |
+| `/settings` (+ `/members`, `/treasury`, `/policies`, `/wallet`) | `settings/*.tsx`             | Org profile, members & roles, treasury accounts, approval policies, linked wallet                                 |
+| `/trust` _(planned)_                                            | `trust.tsx`                  | Trust Ladder level, earned badges, progress to the next level — see [Trust Ladder screens](#trust-ladder-screens) |
+| `/settings/trust-profile` _(planned)_                           | `settings/trust-profile.tsx` | Public profile on/off, slug, preview                                                                              |
 
 ## Pay app
 
 `apps/pay` · Vite + React · port 5174 · mobile-first, `noindex`.
 
-| Route             | Shows                                                                                                                                                                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/i/:publicToken` | Business name, invoice number, line items, amount, due date, status; then **Connect wallet & pay** and **Pay from any wallet** (QR + copy buttons). Partially paid invoices ask only for the amount still due. Paid / void / draft invoices show the matching state instead of payment options. |
-| `/t/:slug` _(planned)_ | Public trust profile: business name, Trust Ladder level, active badges with links to their on-chain attestations. Only for orgs that opted in; otherwise the same "not found" page as a bad link. |
-| anything else     | "Invoice link needed"                                                                                                                                                                                                                                                                           |
+| Route                  | Shows                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/i/:publicToken`      | Business name, invoice number, line items, amount, due date, status; then **Connect wallet & pay** and **Pay from any wallet** (QR + copy buttons). Partially paid invoices ask only for the amount still due. Paid / void / draft invoices show the matching state instead of payment options. |
+| `/t/:slug` _(planned)_ | Public trust profile: business name, Trust Ladder level, active badges with links to their on-chain attestations. Only for orgs that opted in; otherwise the same "not found" page as a bad link.                                                                                               |
+| anything else          | "Invoice link needed"                                                                                                                                                                                                                                                                           |
 
 The invoice is polled every 5 s until it is paid or void.
 
@@ -399,26 +399,26 @@ The full rules for contributors and AI assistants are in [`AGENTS.md`](AGENTS.md
 
 ## Build order
 
-| #   | Task                                                                                   | Done when                                      | Status                                          |
-| --- | -------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
-| 1   | Scaffold monorepo: pnpm, turbo, Vite apps, Tailwind preset, shadcn/ui in `packages/ui` | Both apps run with a shared Button             | ✅                                              |
-| 2   | `packages/api-client` generation + MSW mocks                                           | Typed hooks return mock data                   | ✅                                              |
-| 3   | App shell: auth pages, sidebar layout, org switcher, route guards                      | Login → dashboard with mocks                   | ✅                                              |
-| 4   | `packages/wallet` (connect, network check, sign)                                       | Freighter signs a testnet tx                   | ✅ code & tests · ⏳ verify with real Freighter |
-| 5   | Clients + invoices (list, editor, detail with payment reference)                       | Create & send invoice end-to-end               | ✅                                              |
-| 6   | Pay app (`/i/:token`) with wallet pay + QR + status polling                            | Testnet payment flips invoice to Paid          | ✅ UI · ⏳ needs backend indexer                |
-| 7   | Vendors + payment requests + approval inbox                                            | Request → 2 approvals → approved               | ✅                                              |
-| 8   | Sign & submit outgoing payment                                                         | Settled status shown after indexer picks it up | ✅ (mock indexer)                               |
-| 9   | Transactions page + manual match drawer                                                | Unmatched payment can be linked to an invoice  | ✅                                              |
-| 10  | Dashboard widgets + reports charts                                                     | Numbers match API                              | ✅                                              |
-| 11  | Exports page                                                                           | CSV downloads                                  | ✅                                              |
-| 12  | Settings: members, roles, treasury accounts, approval policies                         | Role changes reflect in UI                     | ✅                                              |
-| 13  | Playwright E2E for invoice-to-paid and request-to-settled                              | Green in CI                                    | ✅                                              |
-| 14  | Point the apps at the real backend (`VITE_ENABLE_MOCKS=false`)                         | Invoice-to-paid works on testnet               | ⬜ needs backend routes                         |
-| 15  | Trust Ladder in seed spec + hooks + MSW handlers                                       | Hooks return mock onboarding/badges/profile    | ⬜                                              |
-| 16  | Onboarding checklist widget on `/`                                                     | Steps tick as mock data changes; dismissible   | ⬜                                              |
-| 17  | `/trust` page + `/settings/trust-profile`                                              | Level, badges, progress, public toggle work    | ⬜                                              |
-| 18  | Pay app: badge strip on `/i/:token` + `/t/:slug` profile                               | Private profile shows "not found"; E2E covers it | ⬜                                            |
+| #   | Task                                                                                   | Done when                                        | Status                                          |
+| --- | -------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------- |
+| 1   | Scaffold monorepo: pnpm, turbo, Vite apps, Tailwind preset, shadcn/ui in `packages/ui` | Both apps run with a shared Button               | ✅                                              |
+| 2   | `packages/api-client` generation + MSW mocks                                           | Typed hooks return mock data                     | ✅                                              |
+| 3   | App shell: auth pages, sidebar layout, org switcher, route guards                      | Login → dashboard with mocks                     | ✅                                              |
+| 4   | `packages/wallet` (connect, network check, sign)                                       | Freighter signs a testnet tx                     | ✅ code & tests · ⏳ verify with real Freighter |
+| 5   | Clients + invoices (list, editor, detail with payment reference)                       | Create & send invoice end-to-end                 | ✅                                              |
+| 6   | Pay app (`/i/:token`) with wallet pay + QR + status polling                            | Testnet payment flips invoice to Paid            | ✅ UI · ⏳ needs backend indexer                |
+| 7   | Vendors + payment requests + approval inbox                                            | Request → 2 approvals → approved                 | ✅                                              |
+| 8   | Sign & submit outgoing payment                                                         | Settled status shown after indexer picks it up   | ✅ (mock indexer)                               |
+| 9   | Transactions page + manual match drawer                                                | Unmatched payment can be linked to an invoice    | ✅                                              |
+| 10  | Dashboard widgets + reports charts                                                     | Numbers match API                                | ✅                                              |
+| 11  | Exports page                                                                           | CSV downloads                                    | ✅                                              |
+| 12  | Settings: members, roles, treasury accounts, approval policies                         | Role changes reflect in UI                       | ✅                                              |
+| 13  | Playwright E2E for invoice-to-paid and request-to-settled                              | Green in CI                                      | ✅                                              |
+| 14  | Point the apps at the real backend (`VITE_ENABLE_MOCKS=false`)                         | Invoice-to-paid works on testnet                 | ⬜ needs backend routes                         |
+| 15  | Trust Ladder in seed spec + hooks + MSW handlers                                       | Hooks return mock onboarding/badges/profile      | ⬜                                              |
+| 16  | Onboarding checklist widget on `/`                                                     | Steps tick as mock data changes; dismissible     | ⬜                                              |
+| 17  | `/trust` page + `/settings/trust-profile`                                              | Level, badges, progress, public toggle work      | ⬜                                              |
+| 18  | Pay app: badge strip on `/i/:token` + `/t/:slug` profile                               | Private profile shows "not found"; E2E covers it | ⬜                                              |
 
 ### Prompt template
 
@@ -457,13 +457,13 @@ Deliver: code + tests, all four UI states (loading/empty/error/denied). List ass
 The Trust Ladder turns setup and real payment history into a visible progression:
 **Level 1 Set up → Level 2 Active → Level 3 Trusted.**
 
-| Where | Component (planned) | Shows |
-| ----- | ------------------- | ----- |
-| Dashboard `/` | `features/onboarding/onboarding-checklist.tsx` | "3 of 6 done" progress bar with the next step as a link (connect treasury, invite team, approval policy, first invoice, first payment, first month closed). Hidden once complete or dismissed. |
-| Dashboard `/trust` | `features/trust/trust-level.tsx`, `badge-card.tsx` | Current level, earned badges (level, earned date, expiry), progress to the next level in plain language ("2 more on-time invoices from other businesses") |
-| `/settings/trust-profile` | `routes/settings/trust-profile.tsx` | Public profile toggle (off by default), slug, preview. Owners and admins only. |
-| Pay `/i/:token` | `apps/pay/src/components/trust-badges.tsx` | A small strip of the business's public badges, so the client sees who they're paying |
-| Pay `/t/:slug` | `apps/pay/src/routes/trust-profile.tsx` | Public profile; each badge links to its on-chain attestation on the explorer |
+| Where                     | Component (planned)                                | Shows                                                                                                                                                                                          |
+| ------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard `/`             | `features/onboarding/onboarding-checklist.tsx`     | "3 of 6 done" progress bar with the next step as a link (connect treasury, invite team, approval policy, first invoice, first payment, first month closed). Hidden once complete or dismissed. |
+| Dashboard `/trust`        | `features/trust/trust-level.tsx`, `badge-card.tsx` | Current level, earned badges (level, earned date, expiry), progress to the next level in plain language ("2 more on-time invoices from other businesses")                                      |
+| `/settings/trust-profile` | `routes/settings/trust-profile.tsx`                | Public profile toggle (off by default), slug, preview. Owners and admins only.                                                                                                                 |
+| Pay `/i/:token`           | `apps/pay/src/components/trust-badges.tsx`         | A small strip of the business's public badges, so the client sees who they're paying                                                                                                           |
+| Pay `/t/:slug`            | `apps/pay/src/routes/trust-profile.tsx`            | Public profile; each badge links to its on-chain attestation on the explorer                                                                                                                   |
 
 **Data:** new hooks in `packages/api-client/src/hooks/trust.ts` — `useOnboarding`, `useBadges`, `useTrustProfile`,
 `useUpdateTrustProfile`, `usePublicTrustProfile` — against the endpoints
@@ -498,19 +498,19 @@ during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ✅ in place · ⬜ to add.
 
-| Item | Status |
-| ---- | ------ |
-| CI: lint, typecheck, test, build on pushes to `main` and PRs (`ci.yml`) | ✅ |
-| Playwright E2E with HTML report on failure | ✅ |
-| `LICENSE` (Apache-2.0) and `"license"` field in `package.json` | ⬜ |
-| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | ⬜ |
-| Issue templates (bug, feature) and PR template with screenshot section | ⬜ |
-| `CODEOWNERS` for `.github/`, `packages/wallet`, `packages/api-client` | ⬜ |
-| Merge guards: reject conflict markers and duplicate declarations | ⬜ |
-| CodeQL and Dependabot | ⬜ |
-| Husky + commitlint (Conventional Commits) | ⬜ |
-| `BACKLOG.md` (open) / `ISSUES.md` (done) split | ⬜ |
-| Figma / design link in this README | ⬜ |
+| Item                                                                    | Status |
+| ----------------------------------------------------------------------- | ------ |
+| CI: lint, typecheck, test, build on pushes to `main` and PRs (`ci.yml`) | ✅     |
+| Playwright E2E with HTML report on failure                              | ✅     |
+| `LICENSE` (Apache-2.0) and `"license"` field in `package.json`          | ⬜     |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`                  | ⬜     |
+| Issue templates (bug, feature) and PR template with screenshot section  | ⬜     |
+| `CODEOWNERS` for `.github/`, `packages/wallet`, `packages/api-client`   | ⬜     |
+| Merge guards: reject conflict markers and duplicate declarations        | ⬜     |
+| CodeQL and Dependabot                                                   | ⬜     |
+| Husky + commitlint (Conventional Commits)                               | ⬜     |
+| `BACKLOG.md` (open) / `ISSUES.md` (done) split                          | ⬜     |
+| Figma / design link in this README                                      | ⬜     |
 
 ## License
 
