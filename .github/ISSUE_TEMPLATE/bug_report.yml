@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in the dashboard or pay page doesn't work as expected.
+title: 'fix: '
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Security problems must not be reported here** — follow
+        [SECURITY.md](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-App/blob/main/SECURITY.md) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dashboard (apps/dashboard)
+        - Pay page (apps/pay)
+        - Wallet / signing (packages/wallet)
+        - API client / mocks (packages/api-client)
+        - Shared UI (packages/ui)
+        - Utils (packages/utils)
+        - E2E / CI / tooling
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Against the mock API (`pnpm dev`) if possible. Include the role you logged in as.
+      placeholder: |
+        1. Log in as chi@acme.test (accountant)
+        2. Go to /invoices
+        3. Click …
+        4. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Running against
+      options:
+        - Mock API (VITE_ENABLE_MOCKS=true)
+        - Real backend on testnet
+        - E2E (pnpm e2e)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and wallet
+      placeholder: Chrome 140 on macOS, Freighter 6.x
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots, console output or logs
+      description: Never paste a secret key or seed phrase.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this hasn't been reported.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
