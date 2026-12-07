@@ -1,0 +1,19 @@
+# Code owners are asked to review every PR that touches these paths.
+# Later rules win, so the specific paths below override the default.
+# Add more maintainers (or a team such as @Stellar-Finance-OS/<team>) as the project grows.
+
+# Default
+*                         @Favourice01
+
+# CI, templates and repo automation
+/.github/                 @Favourice01
+
+# Signing: the only code that talks to wallets. Never handles a secret key.
+/packages/wallet/         @Favourice01
+
+# The contract with the backend. schema.ts is generated, never hand-edited.
+/packages/api-client/     @Favourice01
+
+# Project rules for contributors and AI assistants
+/AGENTS.md                @Favourice01
+/SECURITY.md              @Favourice01
