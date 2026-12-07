@@ -14,3 +14,15 @@ updates:
       # Batch routine minor/patch bumps into one PR; majors still get their own.
       minor-and-patch:
         update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci(deps)
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ['*']
