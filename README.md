@@ -414,6 +414,11 @@ The full rules for contributors and AI assistants are in [`AGENTS.md`](AGENTS.md
 | 11  | Exports page                                                                           | CSV downloads                                  | ✅                                              |
 | 12  | Settings: members, roles, treasury accounts, approval policies                         | Role changes reflect in UI                     | ✅                                              |
 | 13  | Playwright E2E for invoice-to-paid and request-to-settled                              | Green in CI                                    | ✅                                              |
+| 14  | Point the apps at the real backend (`VITE_ENABLE_MOCKS=false`)                         | Invoice-to-paid works on testnet               | ⬜ needs backend routes                         |
+| 15  | Trust Ladder in seed spec + hooks + MSW handlers                                       | Hooks return mock onboarding/badges/profile    | ⬜                                              |
+| 16  | Onboarding checklist widget on `/`                                                     | Steps tick as mock data changes; dismissible   | ⬜                                              |
+| 17  | `/trust` page + `/settings/trust-profile`                                              | Level, badges, progress, public toggle work    | ⬜                                              |
+| 18  | Pay app: badge strip on `/i/:token` + `/t/:slug` profile                               | Private profile shows "not found"; E2E covers it | ⬜                                            |
 
 ### Prompt template
 
