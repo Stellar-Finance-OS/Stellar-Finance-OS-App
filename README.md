@@ -144,9 +144,13 @@ finance-os-app/
 │   ├── ui/                # shadcn-style components, charts, DataTable, Tailwind v4 tokens
 │   ├── wallet/            # Stellar Wallets Kit wrapper, network/signer checks, client-side payment builder
 │   └── utils/             # money (big.js), dates, address display, Stellar format checks
-├── .github/workflows/ci.yml
-├── turbo.json · pnpm-workspace.yaml · tsconfig.base.json · eslint.config.js
+├── scripts/               # repo tooling, e.g. check-conflict-markers.mjs
+├── .github/               # CI, CodeQL, Dependabot, CODEOWNERS, issue and PR templates
+├── .husky/                # git hooks: commitlint (commit-msg), conflict-marker check (pre-commit)
+├── turbo.json · pnpm-workspace.yaml · tsconfig.base.json · eslint.config.js · commitlint.config.js
 ├── .env.example
+├── BACKLOG.md · ISSUES.md # open work · done work
+├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · LICENSE
 └── AGENTS.md              # rules for AI assistants working in this repo
 ```
 
