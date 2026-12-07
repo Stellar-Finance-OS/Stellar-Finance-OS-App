@@ -2,6 +2,7 @@
   "name": "@finance-os/pay",
   "version": "0.0.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5174 --strictPort",
