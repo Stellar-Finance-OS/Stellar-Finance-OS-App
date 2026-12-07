@@ -16,6 +16,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Reject conflict markers
+        run: pnpm check:conflicts
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
