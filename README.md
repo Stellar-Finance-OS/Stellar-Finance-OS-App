@@ -62,12 +62,12 @@ wired up yet — `packages/api-client/openapi.seed.json` is the API contract the
 
 | Works today (against the mock API)                                    | Still to do                                             |
 | --------------------------------------------------------------------- | ------------------------------------------------------- |
-| Login / register, org switcher, role-based UI                         | Point at the real `finance-os-backend`                  |
+| Login / register, org switcher, role-based UI                         | Point at the real backend                  |
 | Clients and invoices: create, send, void, pay link                    | Verify real Freighter signing on testnet                |
 | Pay page: wallet pay, SEP-7 QR, live "Paid ✓" status                  | "Paid" after a _real_ payment needs the backend indexer |
 | Vendors, payment requests, multi-approver approvals                   | —                                                       |
 | Sign & send outgoing payments                                         | Route-level code splitting for the dashboard bundle     |
-| Transactions + manual match, dashboard, reports, CSV export, settings |                                                         |
+| Transactions + manual match, dashboard, reports, CSV export, settings | Trust Ladder: checklist, badges, public profile (planned) |
 
 ## Quick start
 
