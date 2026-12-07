@@ -334,7 +334,7 @@ This package never sees a secret key.
 
 ## Mock API
 
-`packages/api-client/src/mocks` is an in-memory stand-in for `finance-os-backend`, used by `pnpm dev` (browser service
+`packages/api-client/src/mocks` is an in-memory stand-in for the backend, used by `pnpm dev` (browser service
 worker) and by every app test (`msw/node`).
 
 | File                      | Role                                                                                                                                                                                               |
