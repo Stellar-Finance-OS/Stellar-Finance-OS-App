@@ -486,3 +486,11 @@ during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 3. Run `pnpm lint && pnpm typecheck && pnpm test` and make sure they pass before changing anything.
 4. Pick **one** issue from [`BACKLOG.md`](./BACKLOG.md) (or a `good first issue` on GitHub) and comment on it before starting.
 
+### Branches, commits and PRs
+
+- **Branch names:** `feat/<issue>-short-name`, `fix/<issue>-short-name`, `docs/…`, `test/…`, `chore/…`
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org) — `feat(pay): add trust badge strip`
+- **One issue per PR**, with tests covering loading, empty, error and denied states. Include before/after screenshots for UI
+  changes, and fill in the PR template (`Closes #…`, summary, commands run).
+- Maintainers merge only when CI is green.
+
