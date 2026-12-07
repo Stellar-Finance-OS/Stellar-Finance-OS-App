@@ -8,6 +8,14 @@
 **Dashboard, public pay page and public trust profiles for Stellar Finance OS** — the frontend for a
 treasury and invoicing platform for businesses that get paid in stablecoins on Stellar.
 
+> **Status: working against a mock API, testnet only.** Every dashboard and pay-page flow runs end to
+> end in the browser with no backend. Wiring to the real backend and the **Trust Ladder** screens are
+> next — see [Build order](#build-order).
+
+- 🗂️ **Open work:** [`BACKLOG.md`](./BACKLOG.md) · **Done work:** [`ISSUES.md`](./ISSUES.md)
+- 🤝 **Contributing:** [`CONTRIBUTING.md`](./CONTRIBUTING.md) — start with [First 30 minutes](#first-30-minutes)
+- 🔒 **Security:** [`SECURITY.md`](./SECURITY.md) · 🤖 **AI agents:** [`AGENTS.md`](./AGENTS.md)
+
 > Repo 3 of 3 · `finance-os-web` · React + Tailwind monorepo
 > Sibling repos: [`finance-os-backend`](../finance-os-backend) (API, indexer) · [`finance-os-contracts`](../finance-os-contracts) (Soroban)
 
