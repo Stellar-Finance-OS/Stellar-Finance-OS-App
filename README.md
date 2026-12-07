@@ -473,3 +473,8 @@ The Trust Ladder turns setup and real payment history into a visible progression
 **Display rules:** badges are earned, never bought or self-claimed, so the UI never offers a "claim" button. Show what a
 badge means in one plain sentence ("Paid 15 invoices from other businesses on time"), never raw amounts or counterparties.
 
+## Contributing
+
+This repo takes part in the **Stellar Wave** program on Drips: issues labelled `Stellar Wave` are open for contributors
+during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
