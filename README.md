@@ -512,3 +512,6 @@ during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 | `BACKLOG.md` (open) / `ISSUES.md` (done) split | ⬜ |
 | Figma / design link in this README | ⬜ |
 
+## License
+
+Apache-2.0 — see [`LICENSE`](./LICENSE).
