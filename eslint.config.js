@@ -43,6 +43,14 @@ export default tseslint.config(
     },
   },
   {
+    // Merge guards: duplicate declarations usually come from a bad conflict resolution, e.g. both sides of a merge
+    // keeping `nextInvoiceNumber` in the mock db. Catch them in lint, before typecheck, with a clear message.
+    files: ['**/*.{ts,tsx,js,mjs}'],
+    rules: {
+      'no-dupe-keys': 'error',
+    },
+  },
+  {
     // Fast-refresh hints only matter in the Vite apps, not in shared packages.
     files: ['apps/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': ['warn', { allowConstantExport: true }] },
