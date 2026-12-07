@@ -365,7 +365,13 @@ Business rules in the mocks exist only because they stand in for the server. Nev
   requests the browser makes. Each test gets a fresh mock database.
 - Wallets are replaced with `createFakeWalletClient()`; the pay app's Horizon client is mocked with `vi.mock`.
 - The dashboard test setup swaps in Node's `Uint8Array` because jsdom's breaks stellar-sdk's `instanceof` checks.
-- **CI** (`.github/workflows/ci.yml`) runs `pnpm lint`, `typecheck`, `test` and `build` on pushes to `main` and on PRs.
+- **CI** (`.github/workflows/ci.yml`) runs `pnpm check:conflicts`, `lint`, `typecheck`, `test` and `build` on pushes to
+  `main` and on PRs, and checks PR commit messages with commitlint. ESLint also rejects duplicate keys, class members,
+  declarations and imports — the usual leftovers of a bad merge.
+- **CodeQL** (`codeql.yml`) scans TypeScript and the workflows on PRs and weekly; **Dependabot** opens weekly grouped
+  updates for pnpm packages and GitHub Actions.
+- **Git hooks** (Husky, installed by `pnpm install`): `commit-msg` runs commitlint, `pre-commit` runs the conflict-marker
+  check.
 - Turborepo caches tasks; the `transit` task makes typecheck/lint/test re-run when a dependency package changes.
 - **Playwright E2E** (`e2e/`, `pnpm e2e`): invoice-to-paid, request-to-settled and a viewer permissions smoke test, run in
   Chromium and an iPhone-sized WebKit. `playwright.config.ts` starts both apps with `VITE_ENABLE_MOCKS=true` and
