@@ -234,6 +234,8 @@ stellar-sdk is loaded lazily (`lib/horizon.ts`) so the page stays light for firs
 | `/reports`                                                      | `reports.tsx`               | Date range (`?from=&to=`), totals, money in/out and balance charts                                        |
 | `/exports`                                                      | `exports.tsx`               | Reconciliation CSV download for a date range                                                              |
 | `/settings` (+ `/members`, `/treasury`, `/policies`, `/wallet`) | `settings/*.tsx`            | Org profile, members & roles, treasury accounts, approval policies, linked wallet                         |
+| `/trust` _(planned)_                                            | `trust.tsx`                 | Trust Ladder level, earned badges, progress to the next level — see [Trust Ladder screens](#trust-ladder-screens) |
+| `/settings/trust-profile` _(planned)_                           | `settings/trust-profile.tsx`| Public profile on/off, slug, preview                                                                      |
 
 ## Pay app
 
