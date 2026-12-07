@@ -502,14 +502,14 @@ during each Wave. Full guide: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 | ----------------------------------------------------------------------- | ------ |
 | CI: lint, typecheck, test, build on pushes to `main` and PRs (`ci.yml`) | ✅     |
 | Playwright E2E with HTML report on failure                              | ✅     |
-| `LICENSE` (Apache-2.0) and `"license"` field in `package.json`          | ⬜     |
-| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`                  | ⬜     |
-| Issue templates (bug, feature) and PR template with screenshot section  | ⬜     |
-| `CODEOWNERS` for `.github/`, `packages/wallet`, `packages/api-client`   | ⬜     |
-| Merge guards: reject conflict markers and duplicate declarations        | ⬜     |
-| CodeQL and Dependabot                                                   | ⬜     |
-| Husky + commitlint (Conventional Commits)                               | ⬜     |
-| `BACKLOG.md` (open) / `ISSUES.md` (done) split                          | ⬜     |
+| `LICENSE` (Apache-2.0) and `"license"` field in `package.json`          | ✅     |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`                  | ✅     |
+| Issue templates (bug, feature) and PR template with screenshot section  | ✅     |
+| `CODEOWNERS` for `.github/`, `packages/wallet`, `packages/api-client`   | ✅     |
+| Merge guards: reject conflict markers and duplicate declarations        | ✅     |
+| CodeQL and Dependabot                                                   | ✅     |
+| Husky + commitlint (Conventional Commits)                               | ✅     |
+| `BACKLOG.md` (open) / `ISSUES.md` (done) split                          | ✅     |
 | Figma / design link in this README                                      | ⬜     |
 
 ## License
