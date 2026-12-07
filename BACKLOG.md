@@ -28,3 +28,17 @@ In short:
   focus management in Sign & send.
 - **#10** — Zod-validated env with cross-field network checks that fail the production build; CI check that `schema.ts`
   matches `openapi.seed.json`.
+
+## Trust Ladder (build order 15–18)
+
+Planned screens are described in the README's [Trust Ladder screens](./README.md#trust-ladder-screens). The backend
+computes levels and badges; the app only displays them. These have no GitHub issues yet — open one before starting.
+
+| Task | What                                                                                                                                                                                                                                    | Done when                                        | Depends on |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------- |
+| 15   | Add `GET /onboarding`, `GET /badges`, `GET PATCH /trust-profile`, `GET /public/trust/{slug}` to `openapi.seed.json`; regenerate; hooks in `packages/api-client/src/hooks/trust.ts`; MSW handlers with fixtures for an org at each level | Hooks return mock onboarding, badges and profile | —          |
+| 16   | Onboarding checklist widget on `/` (`features/onboarding/onboarding-checklist.tsx`)                                                                                                                                                     | Steps tick as mock data changes; dismissible     | 15         |
+| 17   | `/trust` page and `/settings/trust-profile` (owners and admins only)                                                                                                                                                                    | Level, badges, progress and public toggle work   | 15         |
+| 18   | Pay app: badge strip on `/i/:token` and public profile at `/t/:slug`                                                                                                                                                                    | Private profile shows "not found"; E2E covers it | 15, 17     |
+
+Rules: never offer a "claim" button; describe each badge in one plain sentence; never show raw amounts or counterparties.
