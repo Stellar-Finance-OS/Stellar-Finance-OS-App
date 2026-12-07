@@ -16,8 +16,13 @@ treasury and invoicing platform for businesses that get paid in stablecoins on S
 - 🤝 **Contributing:** [`CONTRIBUTING.md`](./CONTRIBUTING.md) — start with [First 30 minutes](#first-30-minutes)
 - 🔒 **Security:** [`SECURITY.md`](./SECURITY.md) · 🤖 **AI agents:** [`AGENTS.md`](./AGENTS.md)
 
-> Repo 3 of 3 · `finance-os-web` · React + Tailwind monorepo
-> Sibling repos: [`finance-os-backend`](../finance-os-backend) (API, indexer) · [`finance-os-contracts`](../finance-os-contracts) (Soroban)
+**Part of a three-repo system:**
+
+| Repo | Role |
+|---|---|
+| **finance-os-app** (this repo) | Dashboard, public pay page, public trust profiles |
+| [finance-os-api](https://github.com/Stellar-Finance-OS/finance-os-api) | API, indexer, worker, badge engine |
+| [Stellar-Finance-OS-Contracts](https://github.com/Stellar-Finance-OS/Stellar-Finance-OS-Contracts) | Soroban contracts: `approval-vault`, `invoice-registry`, `reputation-registry` |
 
 Two apps share four packages:
 
